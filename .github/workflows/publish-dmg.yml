@@ -1,0 +1,61 @@
+# Publishes a CI-built Unison DMG to the beta-1 release. The DMG arrives as a signed
+# artifact-zip URL (from an arbonomous/unison Actions run); the runner downloads it and
+# replaces the release asset with GITHUB_TOKEN - no PAT needed server-side.
+name: publish-dmg
+
+on:
+  workflow_dispatch:
+    inputs:
+      dmg_url:
+        description: Signed URL of the Unison-dmg artifact zip from an arbonomous/unison Actions run
+        required: true
+        type: string
+      build:
+        description: UNISON_BUILD of the artifact being published
+        required: true
+        type: string
+  repository_dispatch:
+    types: [publish-dmg]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Skip stale or duplicate publishes
+        env:
+          PAYLOAD_BUILD: ${{ inputs.build || github.event.client_payload.build }}
+        run: |
+          set -euo pipefail
+          test -n "${PAYLOAD_BUILD:-}" || { echo "payload carries no build number - refusing to publish"; exit 1; }
+          LIVE="$(curl -fsSL "https://github.com/${{ github.repository }}/releases/download/beta-1/update.json?v=$RANDOM" | jq -r '.build // 0')" || LIVE=0
+          echo "payload build $PAYLOAD_BUILD, live build ${LIVE:-0}"
+          if [ "$PAYLOAD_BUILD" -le "${LIVE:-0}" ]; then
+            echo "stale or duplicate publish - skipping"
+            echo "SKIP_PUBLISH=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Download and unzip DMG
+        if: env.SKIP_PUBLISH != '1'
+        env:
+          DMG_URL: ${{ inputs.dmg_url || github.event.client_payload.dmg_url }}
+        run: |
+          curl -fsSL -o /tmp/dmg.zip "$DMG_URL"
+          unzip -o /tmp/dmg.zip -d /tmp/dmg
+          ls -la /tmp/dmg
+          shasum -a 256 /tmp/dmg/Unison.dmg
+
+      - name: Replace beta-1 release assets (DMG first, then update.json)
+        if: env.SKIP_PUBLISH != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view beta-1 -R ${{ github.repository }} >/dev/null 2>&1; then
+            gh release create beta-1 --title "Unison Beta" --notes "Latest Unison beta builds" --prerelease -R ${{ github.repository }}
+          fi
+          gh release upload beta-1 /tmp/dmg/Unison.dmg --clobber -R ${{ github.repository }}
+          if [ -f /tmp/dmg/update.json ]; then
+            gh release upload beta-1 /tmp/dmg/update.json --clobber -R ${{ github.repository }}
+          fi
