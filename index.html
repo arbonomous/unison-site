@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unison — Unified Apple Messages, Telegram &amp; WhatsApp Inbox</title>
-  <meta name="description" content="Unison brings Apple Messages (iMessage &amp; SMS), Telegram, and WhatsApp into one native macOS edge-panel inbox with Cmd+K global search, Cmd+N compose, Focus Mode, and zero telemetry—plus Windows beta for Telegram &amp; WhatsApp.">
+  <title>Unison — Unified 4-Column Inbox for Apple Messages, Telegram, WhatsApp, Discord, Slack &amp; Messenger</title>
+  <meta name="description" content="Unison v1.1.0 brings Apple Messages (iMessage &amp; SMS), Telegram, WhatsApp, Discord, Slack, and Messenger into one native 4-column dark-mode macOS desktop shell with Cmd+K global search, Cmd+N compose, Cmd+I utility inspector, Focus Mode, and zero telemetry—plus Windows beta.">
   <meta name="theme-color" content="#05080F">
   <link rel="icon" type="image/svg+xml" href="assets/unison-icon.svg">
   <link rel="stylesheet" href="styles.css">
@@ -17,7 +17,7 @@
       <a class="brand" href="#top" aria-label="Unison home">
         <img src="assets/unison-icon.svg" alt="" class="brand-icon" width="30" height="30">
         <span class="brand-name">Unison</span>
-        <span class="brand-version" id="nav-version">v1.0.5 · Build 65</span>
+        <span class="brand-version" id="nav-version">v1.1.0 · Build 66</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -49,10 +49,10 @@
             </div>
           </div>
 
-          <h1>One quiet inbox for every conversation.</h1>
+          <h1>One quiet 4-column inbox for every conversation.</h1>
 
           <p class="hero-subtitle">
-            Unison unites <strong>Apple Messages (iMessage &amp; SMS)</strong>, <strong>Telegram</strong>, and <strong>WhatsApp</strong> inside a native macOS window—with <kbd>⌘K</kbd> global message search, <kbd>⌘N</kbd> quick compose, a toggleable inbox rail, Focus Mode, and zero telemetry.
+            Unison v1.1.0 unites <strong>Apple Messages (iMessage &amp; SMS)</strong>, <strong>Telegram</strong>, <strong>WhatsApp</strong>, <strong>Discord</strong>, <strong>Slack</strong>, and <strong>Messenger</strong> inside a deep charcoal dark-mode macOS desktop shell—with a 56px App Dock Rail, collapsible 280px Conversation List (<kbd>⌘E</kbd>), native &amp; isolated web Thread Canvas, Right Utility Inspector (<kbd>⌘I</kbd>), <kbd>⌘K</kbd> global search, Focus Mode, and zero telemetry.
           </p>
 
           <div class="download-row">
@@ -64,7 +64,7 @@
               </svg>
               <span class="btn-text-stack">
                 <span class="btn-label">Download for macOS</span>
-                <span class="btn-meta" id="hero-mac-meta">v1.0.5 (build 65) · Apple silicon &amp; Intel</span>
+                <span class="btn-meta" id="hero-mac-meta">v1.1.0 (build 66) · Apple silicon &amp; Intel</span>
               </span>
             </a>
 
@@ -105,7 +105,7 @@
           <div class="release-strip" aria-live="polite">
             <span class="release-pill" id="release-status-pill">Release beta-1</span>
             <span class="release-text" id="release-meta-text">
-              macOS <strong>1.0.5</strong> (build <strong>65</strong>) — Universal build: runs on Apple silicon and Intel Macs
+              macOS <strong>1.1.0</strong> (build <strong>66</strong>) — Universal build: runs on Apple silicon and Intel Macs
             </span>
             <a class="release-link" href="https://github.com/arbonomous/unison-site/releases/tag/beta-1" target="_blank" rel="noopener noreferrer">Release assets ↗</a>
           </div>
@@ -300,7 +300,7 @@
         </div>
 
         <p class="preview-caption">
-          Interactive preview modeled on macOS Build 65 (<code>UnisonRailView</code>, <code>QuickJumpPanel</code>, <code>ComposePanel</code>). Demo data runs purely in your browser.
+          Interactive preview modeled on macOS v1.1.0 Build 66 (<code>UnisonRailView</code>, <code>QuickJumpPanel</code>, <code>ComposePanel</code>). The desktop app adds the 56px <code>AppDockRailView</code> (6 providers) and 44px/304px <code>RightUtilityRailView</code> inspector. Demo data runs purely in your browser.
         </p>
       </div>
     </section>
@@ -308,45 +308,45 @@
     <section class="features-section" id="features">
       <div class="container">
         <div class="section-header">
-          <h2>Designed for focus across every network</h2>
-          <p>Everything in Unison Build 65 is built to eliminate tab clutter while keeping each platform's session isolated.</p>
+          <h2>Designed for focus across six messaging networks</h2>
+          <p>Unison v1.1.0 (Build 66) organizes your inbox into a crisp 4-column dark-mode desktop shell while keeping every provider isolated.</p>
         </div>
 
         <div class="features-grid">
           <article class="feature-card">
-            <div class="feature-kicker kicker-msg">Apple Messages · macOS Native</div>
-            <h3>iMessage &amp; SMS built right in</h3>
-            <p>Reads your local <code>~/Library/Messages/chat.db</code> on-device with Tapback reactions, inline images, drag-and-drop or pasted attachments, per-chat drafts, and FaceTime Audio handoff.</p>
+            <div class="feature-kicker kicker-tg">Column 1 · App Dock Rail</div>
+            <h3>6 platforms in isolated sessions</h3>
+            <p>Switch cleanly across <strong>Telegram</strong>, <strong>WhatsApp</strong>, <strong>Apple Messages</strong>, <strong>Discord</strong>, <strong>Slack</strong>, and <strong>Messenger</strong> from a 56px translucent dock with active pills, unread badges, Focus Mode, and a <code>+</code> platform manager.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-kicker kicker-tg">Telegram &amp; WhatsApp · Isolated</div>
-            <h3>One rail, zero duplicate sidebars</h3>
-            <p>Runs Telegram Web and WhatsApp Web in separate <code>WKWebsiteDataStore</code> partitions (and isolated Electron partitions on Windows). Inner chat lists tuck off-screen until you peek with <kbd>⌘\</kbd>.</p>
+            <div class="feature-kicker kicker-blue">Column 2 · Conversation List (⌘E)</div>
+            <h3>Live search, scrollable pills &amp; active badge</h3>
+            <p>Filter the 280px conversation list in real time or jump globally with <kbd>⌘K</kbd>, browse horizontally scrollable <code>All / Unread / Platform</code> pills, and see <code>16×16</code> circular platform badges plus an inline platform pill on the active chat.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-kicker kicker-blue">Unified Inbox Rail · ⌘E</div>
-            <h3>Compact icons or full inbox</h3>
-            <p>Switch instantly between an 88px avatar rail and a 260px Expanded Inbox Rail with previews, timestamps, unread counts, and <code>All / Unread / TG / WA / MSG</code> filters.</p>
+            <div class="feature-kicker kicker-msg">Column 3 · Active Thread Canvas</div>
+            <h3>Rich Apple Messages &amp; floating pill composer</h3>
+            <p>Reads local <code>~/Library/Messages/chat.db</code> on-device with gradient iMessage/SMS bubbles, Tapbacks, Read receipts, rich <strong>GitHub Repo link cards</strong>, FaceTime Audio/Video handoff, and a centered floating pill composer with voice dictation, emoji, and attachments.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-kicker kicker-blue">Global Search · ⌘K</div>
-            <h3>Jump to any chat or message</h3>
-            <p>Filter conversations across all three networks, search deep into local Apple Messages history (including Ventura+ <code>attributedBody</code>), or jump straight into Telegram/WhatsApp search.</p>
+            <div class="feature-kicker kicker-blue">Column 4 · Right Utility Rail (⌘I)</div>
+            <h3>Contact Info, Shared Media &amp; Links drawer</h3>
+            <p>Toggle a slim 44px utility strip into a 260px collapsible inspector drawer for <strong>Contact Info</strong>, <strong>Shared Media</strong>, <strong>Shared Links</strong>, Pin/Mute/Snooze triage, and native or web app handoff.</p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-kicker kicker-wa">Unified Compose · ⌘N</div>
-            <h3>Start threads without switching apps</h3>
-            <p>Type a contact name, phone number, or Apple ID with macOS Contacts autocomplete for iMessage/SMS, jump to a Telegram <code>@username</code>, or start a WhatsApp chat by phone number.</p>
+            <div class="feature-kicker kicker-wa">Quick Jump &amp; Compose · ⌘K / ⌘N</div>
+            <h3>Jump or compose without switching apps</h3>
+            <p>Search conversations across all 6 networks plus deep Apple Messages <code>attributedBody</code> history with <kbd>⌘K</kbd>, or start threads via <kbd>⌘N</kbd> with macOS Contacts autocomplete, Telegram <code>@username</code>, and WhatsApp phone lookup.</p>
           </article>
 
           <article class="feature-card">
             <div class="feature-kicker kicker-gold">Focus Mode · Mute · Snooze</div>
             <h3>Protect your attention</h3>
-            <p>Press <kbd>⌘⇧D</kbd> to silence banners and Dock/menu-bar unread badges. Pin priority threads (<kbd>★</kbd>), mute noisy rooms, or snooze chats for 1 hour, tonight (8 PM), or tomorrow (9 AM).</p>
+            <p>Press <kbd>⌘⇧D</kbd> to silence banners and dock/menu-bar/rail unread badges. Pin priority threads (<kbd>★</kbd>), mute noisy rooms, or snooze chats for 1 hour, tonight (8 PM), or tomorrow (9 AM).</p>
           </article>
         </div>
       </div>
@@ -356,20 +356,21 @@
       <div class="container">
         <div class="section-header">
           <h2>Keyboard-first across macOS &amp; Windows</h2>
-          <p>Move between conversations, compose, search, and silence alerts without touching the mouse.</p>
+          <p>Move between conversations, inspect media &amp; links, compose, and silence alerts without touching the mouse.</p>
         </div>
 
         <div class="shortcuts-grid">
           <div class="shortcut-panel">
             <div class="shortcut-panel-head">
-              <h3>macOS (Build 65)</h3>
+              <h3>macOS (v1.1.0 · Build 66)</h3>
               <span class="platform-tag">Universal · macOS 12+</span>
             </div>
             <dl class="shortcut-list">
               <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>K</kbd></dt><dd>Quick Jump &amp; global message search</dd></div>
               <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>N</kbd></dt><dd>Unified Compose (Messages, Telegram, WhatsApp)</dd></div>
               <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>⇧</kbd><kbd>N</kbd></dt><dd>New Group in active provider</dd></div>
-              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>E</kbd></dt><dd>Expand / collapse Inbox Rail (260px ↔ 88px)</dd></div>
+              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>E</kbd></dt><dd>Toggle Conversation List column (280px ↔ 0px)</dd></div>
+              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>I</kbd></dt><dd>Toggle Right Inspector Drawer (Info / Media / Links)</dd></div>
               <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd></dt><dd>Toggle Focus Mode (Do Not Disturb)</dd></div>
               <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Open chat #1–9 in the rail</dd></div>
               <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>[</kbd> / <kbd>⌘</kbd><kbd>]</kbd></dt><dd>Previous / next chat (also <kbd>⌥</kbd><kbd>↑</kbd> / <kbd>⌥</kbd><kbd>↓</kbd>)</dd></div>
@@ -413,8 +414,8 @@
             <h3>Zero Telemetry &amp; Strict Origin Isolation</h3>
             <ul>
               <li><strong>No analytics or relay servers:</strong> Unison collects zero usage metrics, crash telemetry, or account identifiers.</li>
-              <li><strong>Sandboxed web sessions:</strong> Telegram and WhatsApp are strictly locked to HTTPS <code>web.telegram.org</code> and <code>web.whatsapp.com</code>; external links always open in your default browser.</li>
-              <li><strong>Verified updates:</strong> macOS checks static <code>update.json</code>; Windows verifies exact 64-char SHA-256 digests from <code>update-windows.json</code> before installing.</li>
+              <li><strong>Sandboxed web sessions:</strong> Each web provider (Telegram, WhatsApp, Discord, Slack, Messenger) runs in an isolated persistent session locked to strict HTTPS origins; external links open in your default browser.</li>
+              <li><strong>Verified updates:</strong> Both macOS (<code>update.json</code>) and Windows (<code>update-windows.json</code>) verify exact 64-char SHA-256 digests before installing.</li>
             </ul>
           </div>
 
@@ -423,14 +424,14 @@
             <ul>
               <li><strong>Full Disk Access (Apple Messages only):</strong> Needed strictly to read <code>~/Library/Messages/chat.db</code> locally on your Mac for history, search, and unread badges.</li>
               <li><strong>Automation (Messages.app):</strong> Required by macOS to deliver your replies and attachments through Apple Messages.</li>
-              <li><strong>Contacts &amp; Mic/Camera:</strong> Contacts resolves names/avatars locally; Mic/Camera permissions are granted only to first-party Telegram/WhatsApp calls.</li>
+              <li><strong>Contacts &amp; Mic/Camera:</strong> Contacts resolves names/avatars locally; Mic/Camera permissions are granted only to verified first-party web call origins.</li>
             </ul>
           </div>
 
           <div class="privacy-card privacy-card-wide">
             <h3>Ad-Hoc Beta Signing &amp; First-Launch Guide</h3>
             <p>
-              Unison is an <strong>unofficial</strong> open-source client (not affiliated with Apple, Telegram, or WhatsApp). Public beta DMGs are <strong>ad-hoc signed</strong> (not Apple Developer ID notarized), and the Windows NSIS installer is unsigned.
+              Unison is an <strong>unofficial</strong> open-source client (not affiliated with Apple, Telegram, WhatsApp, Discord, Slack, or Meta). Public beta DMGs are <strong>ad-hoc signed</strong> (not Apple Developer ID notarized), and the Windows NSIS installer is unsigned.
             </p>
             <div class="beta-steps">
               <div>
