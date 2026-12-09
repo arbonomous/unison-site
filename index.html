@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unison — Unified Apple Messages, Telegram &amp; WhatsApp Inbox</title>
+  <meta name="description" content="Unison brings Apple Messages (iMessage &amp; SMS), Telegram, and WhatsApp into one native macOS edge-panel inbox with Cmd+K global search, Cmd+N compose, Focus Mode, and zero telemetry—plus Windows beta for Telegram &amp; WhatsApp.">
+  <meta name="theme-color" content="#05080F">
+  <link rel="icon" type="image/svg+xml" href="assets/unison-icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Unison home">
+        <img src="assets/unison-icon.svg" alt="" class="brand-icon" width="30" height="30">
+        <span class="brand-name">Unison</span>
+        <span class="brand-version" id="nav-version">v1.0.3 · Build 63</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#preview">Preview</a>
+        <a href="#features">Features</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#privacy">Privacy &amp; Beta</a>
+        <a href="https://github.com/arbonomous/unison-site" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="https://github.com/arbonomous/unison-site/releases/download/beta-1/Unison.dmg" id="nav-download-btn">
+          Download macOS
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-mark-row">
+            <img src="assets/unison-icon.svg" alt="Unison app icon" class="hero-icon" width="56" height="56">
+            <div class="hero-platforms">
+              <span>macOS 12+ Universal</span>
+              <span class="sep-dot" aria-hidden="true">·</span>
+              <span>Windows x64 Beta</span>
+            </div>
+          </div>
+
+          <h1>One quiet inbox for every conversation.</h1>
+
+          <p class="hero-subtitle">
+            Unison unites <strong>Apple Messages (iMessage &amp; SMS)</strong>, <strong>Telegram</strong>, and <strong>WhatsApp</strong> inside a native macOS window—with <kbd>⌘K</kbd> global message search, <kbd>⌘N</kbd> quick compose, a toggleable inbox rail, Focus Mode, and zero telemetry.
+          </p>
+
+          <div class="download-row">
+            <a class="btn btn-primary btn-lg" id="hero-mac-btn" href="https://github.com/arbonomous/unison-site/releases/download/beta-1/Unison.dmg">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span class="btn-text-stack">
+                <span class="btn-label">Download for macOS</span>
+                <span class="btn-meta" id="hero-mac-meta">v1.0.3 (build 63) · Apple silicon &amp; Intel</span>
+              </span>
+            </a>
+
+            <a class="btn btn-secondary btn-lg" id="hero-win-btn" href="https://github.com/arbonomous/unison-site/releases/download/beta-1/Unison-Windows-Setup.exe">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="8" height="8" rx="1"/>
+                <rect x="13" y="3" width="8" height="8" rx="1"/>
+                <rect x="3" y="13" width="8" height="8" rx="1"/>
+                <rect x="13" y="13" width="8" height="8" rx="1"/>
+              </svg>
+              <span class="btn-text-stack">
+                <span class="btn-label">Windows Beta (.exe)</span>
+                <span class="btn-meta" id="hero-win-meta">Windows x64 · Telegram &amp; WhatsApp</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="install-box" aria-label="macOS terminal install command">
+            <div class="install-box-header">
+              <span class="install-box-title">Install via Terminal (macOS · SHA-256 verified)</span>
+              <span class="install-box-note">Installs to <code>/Applications</code> without disabling Gatekeeper</span>
+            </div>
+            <div class="install-cmd-row">
+              <code class="install-cmd" id="install-cmd">curl -fsSL https://raw.githubusercontent.com/arbonomous/unison-site/main/install.sh | bash</code>
+              <button type="button" class="copy-btn" id="copy-install-btn" aria-label="Copy install command">
+                <svg class="copy-icon" id="copy-icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <svg class="copy-icon hidden" id="copy-icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span id="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="release-strip" aria-live="polite">
+            <span class="release-pill" id="release-status-pill">Release beta-1</span>
+            <span class="release-text" id="release-meta-text">
+              macOS <strong>1.0.3</strong> (build <strong>63</strong>) — Universal build: runs on Apple silicon and Intel Macs
+            </span>
+            <a class="release-link" href="https://github.com/arbonomous/unison-site/releases/tag/beta-1" target="_blank" rel="noopener noreferrer">Release assets ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section" id="preview">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built like macOS Sequoia, tuned for speed</h2>
+          <p>
+            Click conversations, filter by provider, toggle the Expanded Inbox Rail (<kbd>⌘E</kbd>), test Focus Mode (<kbd>⌘⇧D</kbd>), or open Quick Jump (<kbd>⌘K</kbd>) and Unified Compose (<kbd>⌘N</kbd>) right inside the interactive preview.
+          </p>
+        </div>
+
+        <div class="preview-controls" role="toolbar" aria-label="Interactive window controls">
+          <button type="button" class="ctrl-btn" id="toggle-rail-btn" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <line x1="9" y1="4" x2="9" y2="20"/>
+            </svg>
+            <span>Rail: <strong id="rail-mode-label">Expanded (260px)</strong></span>
+            <kbd>⌘E</kbd>
+          </button>
+
+          <button type="button" class="ctrl-btn" id="open-quickjump-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span>Quick Jump</span>
+            <kbd>⌘K</kbd>
+          </button>
+
+          <button type="button" class="ctrl-btn" id="open-compose-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            <span>New Message</span>
+            <kbd>⌘N</kbd>
+          </button>
+
+          <button type="button" class="ctrl-btn" id="toggle-focus-btn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span>Focus Mode: <strong id="focus-mode-label">Off</strong></span>
+            <kbd>⌘⇧D</kbd>
+          </button>
+        </div>
+
+        <div class="macos-window" id="macos-window" data-rail-mode="expanded" data-focus="false">
+          <!-- Sidebar Rail (UnisonRailView) -->
+          <aside class="rail-pane" aria-label="Unison inbox rail">
+            <div class="rail-titlebar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="tl tl-red"></span>
+                <span class="tl tl-yellow"></span>
+                <span class="tl tl-green"></span>
+              </div>
+              <div class="rail-titlebar-actions">
+                <button type="button" class="icon-btn rail-expanded-only" id="rail-search-icon" title="Quick Jump &amp; Search (⌘K)" aria-label="Open Quick Jump">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+                <button type="button" class="icon-btn icon-btn-accent rail-expanded-only" id="rail-compose-icon" title="New Message (⌘N)" aria-label="Open Unified Compose">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </button>
+                <button type="button" class="icon-btn" id="rail-sidebar-icon" title="Expand / Collapse Sidebar (⌘E)" aria-label="Toggle Expanded Rail">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="rail-top-filters rail-expanded-only" role="tablist" aria-label="Filter conversations">
+              <button type="button" class="seg-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="seg-pill" data-filter="unread" role="tab" aria-selected="false">Unread</button>
+              <button type="button" class="seg-pill" data-filter="telegram" role="tab" aria-selected="false">TG</button>
+              <button type="button" class="seg-pill" data-filter="whatsapp" role="tab" aria-selected="false">WA</button>
+              <button type="button" class="seg-pill" data-filter="imessage" role="tab" aria-selected="false">MSG</button>
+            </div>
+
+            <div class="rail-list" id="rail-list" role="listbox" aria-label="Conversations">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <div class="rail-compact-bottom rail-compact-only">
+              <div class="compact-action-row">
+                <button type="button" class="compact-btn" id="compact-search-btn" title="Quick Jump (⌘K)">⌘K</button>
+                <button type="button" class="compact-btn compact-btn-new" id="compact-compose-btn" title="New Message (⌘N)">+ NEW</button>
+              </div>
+              <div class="compact-filter-row">
+                <button type="button" class="compact-pill active" data-filter="all">ALL</button>
+                <button type="button" class="compact-pill" data-filter="unread">UNR</button>
+              </div>
+              <div class="compact-filter-row compact-filter-row-3">
+                <button type="button" class="compact-pill compact-tg" data-filter="telegram">TG</button>
+                <button type="button" class="compact-pill compact-wa" data-filter="whatsapp">WA</button>
+                <button type="button" class="compact-pill compact-msg" data-filter="imessage">MSG</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Pane (Active Conversation) -->
+          <section class="thread-pane" aria-label="Active conversation">
+            <div class="thread-header">
+              <div class="thread-identity">
+                <div class="thread-avatar" id="thread-avatar" aria-hidden="true">MC</div>
+                <div class="thread-title-group">
+                  <div class="thread-title-row">
+                    <span class="thread-title" id="thread-title">Maya Chen</span>
+                    <span class="thread-provider-tag tag-imessage" id="thread-provider-tag">iMessage</span>
+                    <span class="thread-focus-pill hidden" id="thread-focus-pill" title="Focus Mode active">☾ Focus</span>
+                  </div>
+                  <span class="thread-sub" id="thread-sub">Local chat.db · Encrypted on-device</span>
+                </div>
+              </div>
+
+              <div class="thread-header-actions">
+                <button type="button" class="icon-btn" id="thread-pin-btn" title="Pin / Unpin conversation">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                </button>
+                <button type="button" class="icon-btn" id="thread-mute-btn" title="Mute / Unmute in Unison">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                  </svg>
+                </button>
+                <button type="button" class="icon-btn" id="thread-snooze-btn" title="Snooze 1 hour">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polyline points="12 7 12 12 15 14"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="thread-messages" id="thread-messages">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <form class="thread-composer" id="thread-composer">
+              <div class="composer-pill">
+                <input type="text" id="composer-input" placeholder="iMessage / SMS… (try sending a demo message)" autocomplete="off" aria-label="Demo reply input">
+                <button type="submit" class="composer-send" aria-label="Send demo message">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="19" x2="12" y2="5"/>
+                    <polyline points="5 12 12 5 19 12"/>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Floating Quick Jump Overlay (QuickJumpPanel) -->
+          <div class="overlay-backdrop hidden" id="quickjump-overlay" role="dialog" aria-modal="true" aria-label="Quick Jump and Global Search">
+            <div class="floating-panel quickjump-panel">
+              <div class="quickjump-search-row">
+                <svg class="qj-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="quickjump-input" placeholder="Jump to chat or search all messages…" autocomplete="off" aria-label="Search chats and Apple Messages history">
+                <span class="qj-hint">↵ OPEN · ESC CLOSE</span>
+                <button type="button" class="modal-close-btn" id="quickjump-close" aria-label="Close Quick Jump">✕</button>
+              </div>
+              <div class="quickjump-results" id="quickjump-results"></div>
+            </div>
+          </div>
+
+          <!-- Floating Unified Compose Overlay (ComposePanel) -->
+          <div class="overlay-backdrop hidden" id="compose-overlay" role="dialog" aria-modal="true" aria-label="Unified New Message">
+            <div class="floating-panel compose-panel">
+              <div class="compose-header">
+                <h3>New Message</h3>
+                <button type="button" class="modal-close-btn" id="compose-close" aria-label="Close Compose">✕</button>
+              </div>
+              <div class="compose-tabs" role="tablist" aria-label="Select messaging provider">
+                <button type="button" class="compose-tab active" data-compose-provider="imessage" role="tab" aria-selected="true">Messages</button>
+                <button type="button" class="compose-tab" data-compose-provider="telegram" role="tab" aria-selected="false">Telegram</button>
+                <button type="button" class="compose-tab" data-compose-provider="whatsapp" role="tab" aria-selected="false">WhatsApp</button>
+              </div>
+              <div class="compose-body" id="compose-body"></div>
+            </div>
+          </div>
+
+          <!-- Focus / Snooze Toast -->
+          <div class="window-toast hidden" id="window-toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <p class="preview-caption">
+          Interactive preview modeled on macOS Build 63 (<code>UnisonRailView</code>, <code>QuickJumpPanel</code>, <code>ComposePanel</code>). Demo data runs purely in your browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Designed for focus across every network</h2>
+          <p>Everything in Unison Build 63 is built to eliminate tab clutter while keeping each platform's session isolated.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-kicker kicker-msg">Apple Messages · macOS Native</div>
+            <h3>iMessage &amp; SMS built right in</h3>
+            <p>Reads your local <code>~/Library/Messages/chat.db</code> on-device with Tapback reactions, inline images, drag-and-drop or pasted attachments, per-chat drafts, and FaceTime Audio handoff.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-kicker kicker-tg">Telegram &amp; WhatsApp · Isolated</div>
+            <h3>One rail, zero duplicate sidebars</h3>
+            <p>Runs Telegram Web and WhatsApp Web in separate <code>WKWebsiteDataStore</code> partitions (and isolated Electron partitions on Windows). Inner chat lists tuck off-screen until you peek with <kbd>⌘\</kbd>.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-kicker kicker-blue">Unified Inbox Rail · ⌘E</div>
+            <h3>Compact icons or full inbox</h3>
+            <p>Switch instantly between an 88px avatar rail and a 260px Expanded Inbox Rail with previews, timestamps, unread counts, and <code>All / Unread / TG / WA / MSG</code> filters.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-kicker kicker-blue">Global Search · ⌘K</div>
+            <h3>Jump to any chat or message</h3>
+            <p>Filter conversations across all three networks, search deep into local Apple Messages history (including Ventura+ <code>attributedBody</code>), or jump straight into Telegram/WhatsApp search.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-kicker kicker-wa">Unified Compose · ⌘N</div>
+            <h3>Start threads without switching apps</h3>
+            <p>Type a contact name, phone number, or Apple ID with macOS Contacts autocomplete for iMessage/SMS, jump to a Telegram <code>@username</code>, or start a WhatsApp chat by phone number.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-kicker kicker-gold">Focus Mode · Mute · Snooze</div>
+            <h3>Protect your attention</h3>
+            <p>Press <kbd>⌘⇧D</kbd> to silence banners and Dock/menu-bar unread badges. Pin priority threads (<kbd>★</kbd>), mute noisy rooms, or snooze chats for 1 hour, tonight (8 PM), or tomorrow (9 AM).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shortcuts-section" id="shortcuts">
+      <div class="container">
+        <div class="section-header">
+          <h2>Keyboard-first across macOS &amp; Windows</h2>
+          <p>Move between conversations, compose, search, and silence alerts without touching the mouse.</p>
+        </div>
+
+        <div class="shortcuts-grid">
+          <div class="shortcut-panel">
+            <div class="shortcut-panel-head">
+              <h3>macOS (Build 63)</h3>
+              <span class="platform-tag">Universal · macOS 12+</span>
+            </div>
+            <dl class="shortcut-list">
+              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>K</kbd></dt><dd>Quick Jump &amp; global message search</dd></div>
+              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>N</kbd></dt><dd>Unified Compose (Messages, Telegram, WhatsApp)</dd></div>
+              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>⇧</kbd><kbd>N</kbd></dt><dd>New Group in active provider</dd></div>
+              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>E</kbd></dt><dd>Expand / collapse Inbox Rail (260px ↔ 88px)</dd></div>
+              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>⇧</kbd><kbd>D</kbd></dt><dd>Toggle Focus Mode (Do Not Disturb)</dd></div>
+              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Open chat #1–9 in the rail</dd></div>
+              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>[</kbd> / <kbd>⌘</kbd><kbd>]</kbd></dt><dd>Previous / next chat (also <kbd>⌥</kbd><kbd>↑</kbd> / <kbd>⌥</kbd><kbd>↓</kbd>)</dd></div>
+              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>\</kbd></dt><dd>Toggle Telegram / WhatsApp native left sidebar</dd></div>
+              <div class="shortcut-item"><dt><kbd>⌘</kbd><kbd>F</kbd></dt><dd>Search inside active Apple Messages thread</dd></div>
+              <div class="shortcut-item"><dt><kbd>⌃</kbd><kbd>⌥</kbd><kbd>S</kbd></dt><dd>Global show / hide window hotkey</dd></div>
+            </dl>
+          </div>
+
+          <div class="shortcut-panel">
+            <div class="shortcut-panel-head">
+              <h3>Windows Beta (x64)</h3>
+              <span class="platform-tag">Telegram &amp; WhatsApp</span>
+            </div>
+            <dl class="shortcut-list">
+              <div class="shortcut-item"><dt><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>1</kbd></dt><dd>Switch to Telegram Web</dd></div>
+              <div class="shortcut-item"><dt><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>2</kbd></dt><dd>Switch to WhatsApp Web</dd></div>
+              <div class="shortcut-item"><dt><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>S</kbd></dt><dd>Toggle edge panel open / closed</dd></div>
+              <div class="shortcut-item"><dt><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></dt><dd>Pin panel open (disable auto-collapse)</dd></div>
+              <div class="shortcut-item"><dt><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></dt><dd>Toggle Focus Mode (suppresses hover &amp; alerts)</dd></div>
+              <div class="shortcut-item"><dt>Hover / Drag</dt><dd>Rest cursor or drag files to screen edge to expand</dd></div>
+              <div class="shortcut-item"><dt>Tray Menu</dt><dd>Pin open, dock left/right, panel width &amp; SHA-256 updates</dd></div>
+            </dl>
+            <div class="platform-note">
+              Apple Messages (iMessage &amp; SMS) is macOS-only because it integrates directly with local macOS Messages &amp; <code>chat.db</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy-section" id="privacy">
+      <div class="container">
+        <div class="section-header">
+          <h2>Zero telemetry. Honest beta status.</h2>
+          <p>Clear security boundaries, local-only data handling, and transparent expectations while Unison is in beta.</p>
+        </div>
+
+        <div class="privacy-grid">
+          <div class="privacy-card">
+            <h3>Zero Telemetry &amp; Strict Origin Isolation</h3>
+            <ul>
+              <li><strong>No analytics or relay servers:</strong> Unison collects zero usage metrics, crash telemetry, or account identifiers.</li>
+              <li><strong>Sandboxed web sessions:</strong> Telegram and WhatsApp are strictly locked to HTTPS <code>web.telegram.org</code> and <code>web.whatsapp.com</code>; external links always open in your default browser.</li>
+              <li><strong>Verified updates:</strong> macOS checks static <code>update.json</code>; Windows verifies exact 64-char SHA-256 digests from <code>update-windows.json</code> before installing.</li>
+            </ul>
+          </div>
+
+          <div class="privacy-card">
+            <h3>macOS Permissions Explained</h3>
+            <ul>
+              <li><strong>Full Disk Access (Apple Messages only):</strong> Needed strictly to read <code>~/Library/Messages/chat.db</code> locally on your Mac for history, search, and unread badges.</li>
+              <li><strong>Automation (Messages.app):</strong> Required by macOS to deliver your replies and attachments through Apple Messages.</li>
+              <li><strong>Contacts &amp; Mic/Camera:</strong> Contacts resolves names/avatars locally; Mic/Camera permissions are granted only to first-party Telegram/WhatsApp calls.</li>
+            </ul>
+          </div>
+
+          <div class="privacy-card privacy-card-wide">
+            <h3>Ad-Hoc Beta Signing &amp; First-Launch Guide</h3>
+            <p>
+              Unison is an <strong>unofficial</strong> open-source client (not affiliated with Apple, Telegram, or WhatsApp). Public beta DMGs are <strong>ad-hoc signed</strong> (not Apple Developer ID notarized), and the Windows NSIS installer is unsigned.
+            </p>
+            <div class="beta-steps">
+              <div>
+                <strong>On macOS:</strong> If Gatekeeper blocks first launch, open <strong>System Settings → Privacy &amp; Security</strong>, scroll to Security, and click <strong>Open Anyway</strong> (never disable Gatekeeper globally).
+              </div>
+              <div>
+                <strong>On Windows:</strong> If SmartScreen warns on the beta installer, choose <strong>More info → Run anyway</strong> after verifying the GitHub release source.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/unison-icon.svg" alt="" width="24" height="24">
+        <span>Unison · Unofficial unified inbox for macOS &amp; Windows</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/arbonomous/unison-site/releases/download/beta-1/update.json" target="_blank" rel="noopener noreferrer">update.json</a>
+        <a href="https://github.com/arbonomous/unison-site/releases/download/beta-1/update-windows.json" target="_blank" rel="noopener noreferrer">update-windows.json</a>
+        <a href="install.sh">install.sh</a>
+        <a href="https://github.com/arbonomous/unison-site" target="_blank" rel="noopener noreferrer">arbonomous/unison-site</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

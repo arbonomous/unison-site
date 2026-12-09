@@ -1,0 +1,119 @@
+# Publishes a CI-built Unison Windows NSIS installer to the beta-1 release.
+# Triggered automatically via repository_dispatch from arbonomous/unison's
+# build-windows.yml (or manually via workflow_dispatch). Downloads the signed
+# artifact zip, computes SHA-256, generates update-windows.json, and uploads
+# Unison-Windows-Setup.exe first, followed by update-windows.json.
+name: publish-windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      installer_url:
+        description: Signed URL of the Unison-Windows-Setup artifact zip from an arbonomous/unison Actions run
+        required: true
+        type: string
+      build:
+        description: Numeric Windows beta build suffix (e.g. 4 for 1.0.0-beta.4)
+        required: true
+        type: string
+  repository_dispatch:
+    types: [publish-windows]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-windows
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Skip stale or duplicate publishes
+        env:
+          PAYLOAD_BUILD: ${{ inputs.build || github.event.client_payload.build }}
+        run: |
+          set -euo pipefail
+          test -n "${PAYLOAD_BUILD:-}" || { echo "payload carries no build number - refusing to publish"; exit 1; }
+          [[ "$PAYLOAD_BUILD" =~ ^[0-9]+$ ]] || { echo "invalid build number '$PAYLOAD_BUILD' - must be numeric"; exit 1; }
+          BUILD_INT="$((10#$PAYLOAD_BUILD))"
+          if [ "$BUILD_INT" -le 0 ] || [ "$BUILD_INT" -gt 1000000 ]; then
+            echo "build number out of allowed range (1..1000000): $BUILD_INT"
+            exit 1
+          fi
+          echo "BUILD_INT=$BUILD_INT" >> "$GITHUB_ENV"
+
+          LIVE="$(curl -fsSL "https://github.com/${{ github.repository }}/releases/download/beta-1/update-windows.json?v=$RANDOM" | jq -r '.build // 0')" || LIVE=0
+          [[ "${LIVE:-0}" =~ ^[0-9]+$ ]] || LIVE=0
+          echo "payload build $BUILD_INT, live build ${LIVE:-0}"
+          if [ "$BUILD_INT" -le "${LIVE:-0}" ]; then
+            echo "stale or duplicate publish - skipping"
+            echo "SKIP_PUBLISH=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Download, verify, and build update-windows.json
+        if: env.SKIP_PUBLISH != '1'
+        env:
+          INSTALLER_URL: ${{ inputs.installer_url || github.event.client_payload.installer_url }}
+        run: |
+          set -euo pipefail
+          test -n "${INSTALLER_URL:-}" || { echo "payload carries no installer_url - refusing to publish"; exit 1; }
+          rm -rf /tmp/win /tmp/win-installer.zip
+          mkdir -p /tmp/win
+
+          curl -fsSL -o /tmp/win-installer.zip "$INSTALLER_URL"
+          unzip -o /tmp/win-installer.zip -d /tmp/win
+          ls -la /tmp/win
+
+          EXE_PATH="$(find /tmp/win -maxdepth 2 -type f -name '*Setup.exe' | head -n 1)"
+          test -n "$EXE_PATH" && test -f "$EXE_PATH" || { echo "Windows Setup.exe missing from artifact zip"; exit 1; }
+
+          EXE_BYTES="$(stat -c%s "$EXE_PATH")"
+          if [ "$EXE_BYTES" -lt 10000000 ]; then
+            echo "Windows installer unexpectedly small ($EXE_BYTES bytes)"
+            exit 1
+          fi
+
+          EXE_BASE="$(basename "$EXE_PATH")"
+          if [[ "$EXE_BASE" =~ ^Unison-Windows-([0-9]+\.[0-9]+\.[0-9]+-beta\.([0-9]+))-Setup\.exe$ ]] && [ "$((10#${BASH_REMATCH[2]}))" -eq "$BUILD_INT" ]; then
+            WIN_VERSION="${BASH_REMATCH[1]}"
+          else
+            WIN_VERSION="1.0.0-beta.${BUILD_INT}"
+          fi
+
+          TARGET_EXE="/tmp/win/Unison-Windows-Setup.exe"
+          if [ "$EXE_PATH" != "$TARGET_EXE" ]; then
+            cp -f "$EXE_PATH" "$TARGET_EXE"
+          fi
+
+          SHA256="$(sha256sum "$TARGET_EXE" | awk '{print tolower($1)}')"
+          [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "invalid SHA-256 digest: $SHA256"; exit 1; }
+          echo "Installer: $TARGET_EXE ($EXE_BYTES bytes), version=$WIN_VERSION, build=$BUILD_INT, sha256=$SHA256"
+
+          jq -n \
+            --arg version "$WIN_VERSION" \
+            --argjson build "$BUILD_INT" \
+            --arg sha256 "$SHA256" \
+            --arg url "https://github.com/${{ github.repository }}/releases/download/beta-1/Unison-Windows-Setup.exe" \
+            '{
+              version: $version,
+              build: $build,
+              architecture: "x64",
+              status: "beta",
+              sha256: $sha256,
+              url: $url
+            }' > /tmp/win/update-windows.json
+          cat /tmp/win/update-windows.json
+
+      - name: Upload beta-1 Windows assets (installer first, then update-windows.json)
+        if: env.SKIP_PUBLISH != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if ! gh release view beta-1 -R "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release create beta-1 --title "Unison Beta" --notes "Latest Unison beta builds" --prerelease -R "${{ github.repository }}"
+          fi
+          gh release upload beta-1 /tmp/win/Unison-Windows-Setup.exe --clobber -R "${{ github.repository }}"
+          gh release upload beta-1 /tmp/win/update-windows.json --clobber -R "${{ github.repository }}"
