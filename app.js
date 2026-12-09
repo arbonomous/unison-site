@@ -8,8 +8,8 @@
   const DEFAULT_WIN_URL = 'https://github.com/arbonomous/unison-site/releases/download/beta-1/Unison-Windows-Setup.exe';
 
   const FALLBACK_MAC = {
-    version: '1.0.3',
-    build: 63,
+    version: '1.0.4',
+    build: 64,
     url: DEFAULT_MAC_URL,
     notes: 'Universal build: runs on Apple silicon and Intel Macs'
   };
@@ -255,7 +255,7 @@
           muted: false,
           snoozed: false,
           messages: [
-            { fromMe: false, sender: 'Maya Chen', text: 'Did you test Build 63 on Sequoia yet?', time: '10:38 AM', reaction: '❤️' },
+            { fromMe: false, sender: 'Maya Chen', text: 'Did you test Build 64 on Sequoia yet?', time: '10:38 AM', reaction: '❤️' },
             { fromMe: true, text: 'Yep — expanded rail + Cmd+K chat.db search feel instant.', time: '10:40 AM' },
             { fromMe: false, sender: 'Maya Chen', text: 'Nice! Send me the install.sh one-liner when it goes live.', time: '10:42 AM' }
           ]
